@@ -1,0 +1,2085 @@
+import 'package:flutter/material.dart';import 'package:flutter/material.dart';import 'package:flutter/material.dart';import 'package:flutter/material.dart';import 'package:flutter/material.dart';import 'package:flutter/material.dart';import 'package:flutter/material.dart';
+
+import 'package:provider/provider.dart';
+
+import '../providers/dashboard_provider.dart';import 'package:provider/provider.dart';
+
+import '../providers/finance_provider.dart';
+
+import '../providers/dashboard_provider.dart';import 'package:provider/provider.dart';
+
+class DashboardScreen extends StatefulWidget {
+
+  const DashboardScreen({super.key});
+
+
+
+  @overrideclass DashboardScreen extends StatefulWidget {import '../providers/dashboard_provider.dart';import 'package:provider/provider.dart';
+
+  State<DashboardScreen> createState() => _DashboardScreenState();
+
+}  const DashboardScreen({super.key});
+
+
+
+class _DashboardScreenState extends State<DashboardScreen> {
+
+  @override
+
+  void initState() {  @override
+
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {  State<DashboardScreen> createState() => _DashboardScreenState();class DashboardScreen extends StatefulWidget {import 'package:fl_chart/fl_chart.dart';import 'package:provider/provider.dart';
+
+      context.read<DashboardProvider>().loadDashboardData();
+
+    });}
+
+  }
+
+  const DashboardScreen({super.key});
+
+  @override
+
+  Widget build(BuildContext context) {class _DashboardScreenState extends State<DashboardScreen> {
+
+    return Consumer2<DashboardProvider, FinanceProvider>(
+
+      builder: (context, dashboardProvider, financeProvider, child) {  @overrideimport 'package:intl/intl.dart';
+
+        if (dashboardProvider.isLoading) {
+
+          return const Scaffold(  void initState() {
+
+            body: Center(child: CircularProgressIndicator()),
+
+          );    super.initState();  @override
+
+        }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+        if (dashboardProvider.error != null) {
+
+          return Scaffold(      context.read<DashboardProvider>().loadDashboardData();  State<DashboardScreen> createState() => _DashboardScreenState();import '../providers/dashboard_provider.dart';import 'package:fl_chart/fl_chart.dart';import 'package:provider/provider.dart';import 'package:p                  final financeProvider = context.read<FinanceProvider>();
+
+            appBar: AppBar(title: const Text('Dashboard')),
+
+            body: Center(    });
+
+              child: Column(
+
+                mainAxisAlignment: MainAxisAlignment.center,  }}
+
+                children: [
+
+                  const Icon(Icons.error, size: 64, color: Colors.red),
+
+                  const SizedBox(height: 16),
+
+                  Text('Erro: ${dashboardProvider.error}'),  @overrideimport '../providers/finance_provider.dart';
+
+                  const SizedBox(height: 16),
+
+                  ElevatedButton(  Widget build(BuildContext context) {
+
+                    onPressed: () => dashboardProvider.loadDashboardData(),
+
+                    child: const Text('Tentar novamente'),    return Consumer<DashboardProvider>(class _DashboardScreenState extends State<DashboardScreen> {
+
+                  ),
+
+                ],      builder: (context, provider, child) {
+
+              ),
+
+            ),        if (provider.isLoading) {  @overrideimport '../widgets/dashboard_card.dart';import 'package:intl/intl.dart';
+
+          );
+
+        }          return const Scaffold(
+
+
+
+        return Scaffold(            body: Center(child: CircularProgressIndicator()),  void initState() {
+
+          backgroundColor: Colors.grey[50],
+
+          appBar: AppBar(          );
+
+            title: Text('Dashboard - ${dashboardProvider.monthLabel}'),
+
+            backgroundColor: Colors.transparent,        }    super.initState();import '../widgets/transaction_list_item.dart';
+
+            elevation: 0,
+
+            actions: [
+
+              IconButton(
+
+                icon: const Icon(Icons.refresh),        return Scaffold(    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+                onPressed: () => dashboardProvider.loadDashboardData(),
+
+              ),          appBar: AppBar(
+
+            ],
+
+          ),            title: const Text('Dashboard'),      context.read<DashboardProvider>().loadDashboardData();import 'add_transaction_screen.dart';import '../providers/dashboard_provider.dart';import 'package:fl_chart/fl_chart.dart';                  provider.loadDashboardData();vider/provider.dart';
+
+          body: SingleChildScrollView(
+
+            padding: const EdgeInsets.all(16),          ),
+
+            child: Column(
+
+              children: [          body: Column(    });
+
+                _buildSummaryCards(dashboardProvider, financeProvider),
+
+                const SizedBox(height: 24),            children: [
+
+                _buildRecentTransactions(dashboardProvider),
+
+              ],              Text('Total Income: R\$ ${provider.totalIncome.toStringAsFixed(2)}'),  }
+
+            ),
+
+          ),              Text('Total Expense: R\$ ${provider.totalExpense.toStringAsFixed(2)}'),
+
+          floatingActionButton: Container(
+
+            margin: const EdgeInsets.only(bottom: 80),              Text('Total Investments: R\$ ${provider.totalInvestments.toStringAsFixed(2)}'),
+
+            child: FloatingActionButton(
+
+              onPressed: () {              Text('Balance: R\$ ${provider.balance.toStringAsFixed(2)}'),
+
+                // TODO: Navigate to add transaction
+
+              },            ],  @overrideclass DashboardScreen extends StatefulWidget {import '../providers/finance_provider.dart';
+
+              backgroundColor: Colors.orange,
+
+              child: const Icon(Icons.add, color: Colors.white),          ),
+
+            ),
+
+          ),        );  Widget build(BuildContext context) {
+
+        );
+
+      },      },
+
+    );
+
+  }    );    return Consumer<DashboardProvider>(  const DashboardScreen({super.key});
+
+
+
+  Widget _buildSummaryCards(DashboardProvider provider, FinanceProvider financeProvider) {  }
+
+    final movementTypes = financeProvider.movementTypes;
+
+    }      builder: (context, provider, child) {
+
+    return Column(
+
+      children: [        if (provider.isLoading) {import '../widgets/dashboard_card.dart';import 'package:intl/intl.dart';import 'package:fl_chart/fl_chart.dart';
+
+        // Dynamic cards based on movement types
+
+        for (var movementType in movementTypes)          return const Scaffold(
+
+          Padding(
+
+            padding: const EdgeInsets.only(bottom: 12),            body: Center(child: CircularProgressIndicator()),  @override
+
+            child: Card(
+
+              elevation: 3,          );
+
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+
+              child: Padding(        }  State<DashboardScreen> createState() => _DashboardScreenState();import '../widgets/transaction_list_item.dart';
+
+                padding: const EdgeInsets.all(16),
+
+                child: Row(
+
+                  children: [
+
+                    Icon(        return Scaffold(}
+
+                      IconData(movementType.iconCode, fontFamily: 'MaterialIcons'),
+
+                      size: 40,          appBar: AppBar(
+
+                      color: Color(movementType.colorCode),
+
+                    ),            title: const Text('Dashboard'),import 'add_transaction_screen.dart';import '../providers/dashboard_provider.dart';import 'package:intl/intl.dart';
+
+                    const SizedBox(width: 16),
+
+                    Expanded(          ),
+
+                      child: Column(
+
+                        crossAxisAlignment: CrossAxisAlignment.start,          body: const Center(class _DashboardScreenState extends State<DashboardScreen> {
+
+                        children: [
+
+                          Text(            child: Text('Dashboard funcionando!'),
+
+                            movementType.name,
+
+                            style: const TextStyle(          ),  @override
+
+                              fontSize: 16,
+
+                              fontWeight: FontWeight.bold,        );
+
+                            ),
+
+                          ),      },  void initState() {
+
+                          Text(
+
+                            'R\$ ${_getValueForMovementType(provider, movementType.key).toStringAsFixed(2)}',    );
+
+                            style: TextStyle(
+
+                              fontSize: 20,  }    super.initState();class DashboardScreen extends StatefulWidget {import '../providers/finance_provider.dart';import '../providers/dashboard_provider.dart';
+
+                              fontWeight: FontWeight.bold,
+
+                              color: Color(movementType.colorCode),}
+
+                            ),    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+                          ),
+
+                        ],      context.read<DashboardProvider>().loadDashboardData();  const DashboardScreen({super.key});
+
+                      ),
+
+                    ),    });
+
+                  ],
+
+                ),  }import '../widgets/dashboard_card.dart';import '../providers/finance_provider.dart';
+
+              ),
+
+            ),
+
+          ),
+
+          @override  @override
+
+        // Balance card
+
+        const SizedBox(height: 8),  Widget build(BuildContext context) {
+
+        Card(
+
+          elevation: 3,    return Consumer2<DashboardProvider, FinanceProvider>(  State<DashboardScreen> createState() => _DashboardScreenState();import '../widgets/transaction_list_item.dart';import '../widgets/dashboard_card.dart';
+
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+
+          child: Padding(      builder: (context, dashboardProvider, financeProvider, child) {
+
+            padding: const EdgeInsets.all(16),
+
+            child: Row(        if (dashboardProvider.isLoading) {}
+
+              children: [
+
+                Icon(          return const Center(child: CircularProgressIndicator());
+
+                  Icons.account_balance_wallet,
+
+                  size: 40,        }import 'add_transaction_screen.dart';import '../widgets/transaction_list_item.dart';
+
+                  color: provider.balance >= 0 ? Colors.green : Colors.red,
+
+                ),
+
+                const SizedBox(width: 16),
+
+                Expanded(        if (dashboardProvider.error != null) {class _DashboardScreenState extends State<DashboardScreen> {
+
+                  child: Column(
+
+                    crossAxisAlignment: CrossAxisAlignment.start,          return Center(
+
+                    children: [
+
+                      const Text(            child: Column(  @overrideimport 'add_transaction_screen.dart';
+
+                        'Saldo',
+
+                        style: TextStyle(              mainAxisAlignment: MainAxisAlignment.center,
+
+                          fontSize: 16,
+
+                          fontWeight: FontWeight.bold,              children: [  void initState() {
+
+                        ),
+
+                      ),                Icon(
+
+                      Text(
+
+                        'R\$ ${provider.balance.toStringAsFixed(2)}',                  Icons.error_outline,    super.initState();class DashboardScreen extends StatefulWidget {
+
+                        style: TextStyle(
+
+                          fontSize: 20,                  size: 64,
+
+                          fontWeight: FontWeight.bold,
+
+                          color: provider.balance >= 0 ? Colors.green : Colors.red,                  color: Colors.red[400],    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+                        ),
+
+                      ),                ),
+
+                    ],
+
+                  ),                const SizedBox(height: 16),      context.read<DashboardProvider>().loadDashboardData();  const DashboardScreen({super.key});class DashboardScreen extends StatefulWidget {
+
+                ),
+
+              ],                Text(
+
+            ),
+
+          ),                  'Erro ao carregar dados',    });
+
+        ),
+
+      ],                  style: Theme.of(context).textTheme.headlineSmall,
+
+    );
+
+  }                ),  }  const DashboardScreen({super.key});
+
+
+
+  double _getValueForMovementType(DashboardProvider provider, String key) {                const SizedBox(height: 8),
+
+    switch (key) {
+
+      case 'income':                Text(
+
+        return provider.totalIncome;
+
+      case 'expense':                  dashboardProvider.error!,
+
+        return provider.totalExpense;
+
+      case 'investment':                  textAlign: TextAlign.center,  @override  @override
+
+        return provider.totalInvestments;
+
+      default:                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+
+        return 0.0;
+
+    }                    color: Colors.grey[600],  Widget build(BuildContext context) {
+
+  }
+
+                  ),
+
+  Widget _buildRecentTransactions(DashboardProvider provider) {
+
+    return Card(                ),    return Consumer2<DashboardProvider, FinanceProvider>(  State<DashboardScreen> createState() => _DashboardScreenState();  @override
+
+      elevation: 3,
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),                const SizedBox(height: 16),
+
+      child: Padding(
+
+        padding: const EdgeInsets.all(16),                ElevatedButton(      builder: (context, dashboardProvider, financeProvider, child) {
+
+        child: Column(
+
+          crossAxisAlignment: CrossAxisAlignment.start,                  onPressed: () {
+
+          children: [
+
+            Row(                    dashboardProvider.loadDashboardData();        if (dashboardProvider.isLoading) {}  State<DashboardScreen> createState() => _DashboardScreenState();
+
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+              children: [                  },
+
+                const Text(
+
+                  'Transações Recentes',                  child: const Text('Tentar novamente'),          return const Center(child: CircularProgressIndicator());
+
+                  style: TextStyle(
+
+                    fontSize: 18,                ),
+
+                    fontWeight: FontWeight.bold,
+
+                  ),              ],        }}
+
+                ),
+
+                TextButton(            ),
+
+                  onPressed: () {
+
+                    // TODO: Navigate to all transactions          );
+
+                  },
+
+                  child: const Text('Ver todas'),        }
+
+                ),
+
+              ],        if (dashboardProvider.error != null) {class _DashboardScreenState extends State<DashboardScreen> {
+
+            ),
+
+            const SizedBox(height: 12),        return RefreshIndicator(
+
+            if (provider.recentTransactions.isEmpty)
+
+              Container(          onRefresh: () => dashboardProvider.loadDashboardData(),          return Center(
+
+                padding: const EdgeInsets.all(32),
+
+                alignment: Alignment.center,          child: Scaffold(
+
+                child: const Column(
+
+                  children: [            backgroundColor: Colors.grey[50],            child: Column(  @overrideclass _DashboardScreenState extends State<DashboardScreen> {
+
+                    Icon(
+
+                      Icons.receipt_long,            appBar: AppBar(
+
+                      size: 48,
+
+                      color: Colors.grey,              backgroundColor: Colors.transparent,              mainAxisAlignment: MainAxisAlignment.center,
+
+                    ),
+
+                    SizedBox(height: 8),              elevation: 0,
+
+                    Text(
+
+                      'Nenhuma transação encontrada',              automaticallyImplyLeading: false,              children: [  void initState() {  @override
+
+                      style: TextStyle(color: Colors.grey, fontSize: 16),
+
+                    ),              title: Column(
+
+                  ],
+
+                ),                crossAxisAlignment: CrossAxisAlignment.start,                Icon(
+
+              )
+
+            else                children: [
+
+              ListView.separated(
+
+                shrinkWrap: true,                  Text(                  Icons.error_outline,    super.initState();  void initState() {
+
+                physics: const NeverScrollableScrollPhysics(),
+
+                itemCount: provider.recentTransactions.take(5).length,                    'Dashboard',
+
+                separatorBuilder: (context, index) => const Divider(),
+
+                itemBuilder: (context, index) {                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(                  size: 64,
+
+                  final transaction = provider.recentTransactions[index];
+
+                  return ListTile(                      fontWeight: FontWeight.bold,
+
+                    leading: Icon(
+
+                      transaction.type == 'income'                       color: Colors.black87,                  color: Colors.red[400],    WidgetsBinding.instance.addPostFrameCallback((_) {    super.initState();
+
+                        ? Icons.trending_up
+
+                        : transaction.type == 'expense'                    ),
+
+                        ? Icons.trending_down
+
+                        : Icons.savings,                  ),                ),
+
+                      color: transaction.type == 'income' 
+
+                        ? Colors.green                  Text(
+
+                        : transaction.type == 'expense'
+
+                        ? Colors.red                    dashboardProvider.monthLabel,                const SizedBox(height: 16),      context.read<DashboardProvider>().loadDashboardData();    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+                        : Colors.purple,
+
+                    ),                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+
+                    title: Text(transaction.description),
+
+                    subtitle: Text(transaction.formattedDate),                      color: Colors.grey[600],                Text(
+
+                    trailing: Text(
+
+                      'R\$ ${transaction.amount.toStringAsFixed(2)}',                    ),
+
+                      style: TextStyle(
+
+                        fontWeight: FontWeight.bold,                  ),                  'Erro ao carregar dados',    });      context.read<DashboardProvider>().loadDashboardData();
+
+                        color: transaction.type == 'income' 
+
+                          ? Colors.green                ],
+
+                          : transaction.type == 'expense'
+
+                          ? Colors.red              ),                  style: Theme.of(context).textTheme.headlineSmall,
+
+                          : Colors.purple,
+
+                      ),              actions: [
+
+                    ),
+
+                  );                IconButton(                ),  }    });
+
+                },
+
+              ),                  onPressed: () {
+
+          ],
+
+        ),                    dashboardProvider.loadDashboardData();                const SizedBox(height: 8),
+
+      ),
+
+    );                  },
+
+  }
+
+}                  icon: const Icon(Icons.refresh, color: Colors.black54),                Text(  }
+
+                ),
+
+                IconButton(                  dashboardProvider.error!,
+
+                  onPressed: () {
+
+                    _showMonthPicker(context, dashboardProvider);                  textAlign: TextAlign.center,  @override
+
+                  },
+
+                  icon: const Icon(Icons.calendar_month, color: Colors.black54),                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+
+                ),
+
+              ],                    color: Colors.grey[600],  Widget build(BuildContext context) {  @override
+
+            ),
+
+            body: SingleChildScrollView(                  ),
+
+              padding: const EdgeInsets.all(16),
+
+              child: Column(                ),    return Consumer2<DashboardProvider, FinanceProvider>(  Widget build(BuildContext context) {
+
+                children: [
+
+                  _buildSummaryCards(dashboardProvider, financeProvider),                const SizedBox(height: 16),
+
+                  const SizedBox(height: 24),
+
+                  _buildChart(dashboardProvider, financeProvider),                ElevatedButton(      builder: (context, dashboardProvider, financeProvider, child) {    return Consumer<DashboardProvider>(
+
+                  const SizedBox(height: 24),
+
+                  _buildRecentTransactions(dashboardProvider),                  onPressed: () {
+
+                ],
+
+              ),                    dashboardProvider.loadDashboardData();        if (dashboardProvider.isLoading) {      builder: (context, provider, child) {
+
+            ),
+
+            floatingActionButton: Container(                  },
+
+              margin: const EdgeInsets.only(bottom: 80),
+
+              child: FloatingActionButton(                  child: const Text('Tentar novamente'),          return const Center(child: CircularProgressIndicator());        if (provider.isLoading) {
+
+                onPressed: () async {
+
+                  final result = await Navigator.push(                ),
+
+                    context,
+
+                    MaterialPageRoute(              ],        }          return const Center(child: CircularProgressIndicator());
+
+                      builder: (context) => const AddTransactionScreen(),
+
+                    ),            ),
+
+                  );
+
+                  if (result == true) {          );        }
+
+                    dashboardProvider.loadDashboardData();
+
+                  }        }
+
+                },
+
+                backgroundColor: Colors.orange,        if (dashboardProvider.error != null) {
+
+                child: const Icon(Icons.add, color: Colors.white),
+
+              ),        return RefreshIndicator(
+
+            ),
+
+          ),          onRefresh: () => dashboardProvider.loadDashboardData(),          return Center(        if (provider.error != null) {
+
+        );
+
+      },          child: Scaffold(
+
+    );
+
+  }            backgroundColor: Colors.grey[50],            child: Column(          return Center(
+
+
+
+  Widget _buildSummaryCards(DashboardProvider provider, FinanceProvider financeProvider) {            appBar: AppBar(
+
+    final movementTypes = financeProvider.movementTypes;
+
+                  backgroundColor: Colors.transparent,              mainAxisAlignment: MainAxisAlignment.center,            child: Column(
+
+    return Column(
+
+      children: [              elevation: 0,
+
+        ...movementTypes.map((movementType) {
+
+          double value = 0.0;              automaticallyImplyLeading: false,              children: [              mainAxisAlignment: MainAxisAlignment.center,
+
+          
+
+          switch (movementType.key) {              title: Column(
+
+            case 'income':
+
+              value = provider.totalIncome;                crossAxisAlignment: CrossAxisAlignment.start,                Icon(              children: [
+
+              break;
+
+            case 'expense':                children: [
+
+              value = provider.totalExpense;
+
+              break;                  Text(                  Icons.error_outline,                Icon(
+
+            case 'investment':
+
+              value = provider.totalInvestments;                    'Dashboard',
+
+              break;
+
+          }                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(                  size: 64,                  Icons.error_outline,
+
+          
+
+          return Padding(                      fontWeight: FontWeight.bold,
+
+            padding: const EdgeInsets.only(bottom: 12),
+
+            child: DashboardCard(                      color: Colors.black87,                  color: Colors.red[400],                  size: 64,
+
+              title: movementType.name,
+
+              value: value,                    ),
+
+              icon: IconData(
+
+                movementType.iconCode,                  ),                ),                  color: Colors.red[400],
+
+                fontFamily: 'MaterialIcons',
+
+              ),                  Text(
+
+              color: Color(movementType.colorCode),
+
+            ),                    dashboardProvider.monthLabel,                const SizedBox(height: 16),                ),
+
+          );
+
+        }).toList(),                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+
+        
+
+        const SizedBox(height: 8),                      color: Colors.grey[600],                Text(                const SizedBox(height: 16),
+
+        DashboardCard(
+
+          title: 'Saldo',                    ),
+
+          value: provider.balance,
+
+          icon: Icons.account_balance_wallet,                  ),                  'Erro ao carregar dados',                Text(
+
+          color: provider.balance >= 0 ? Colors.green : Colors.red,
+
+        ),                ],
+
+      ],
+
+    );              ),                  style: Theme.of(context).textTheme.headlineSmall,                  'Erro ao carregar dados',
+
+  }
+
+              actions: [
+
+  Widget _buildChart(DashboardProvider provider, FinanceProvider financeProvider) {
+
+    final movementTypes = financeProvider.movementTypes;                IconButton(                ),                  style: Theme.of(context).textTheme.headlineSmall,
+
+    List<PieChartSectionData> sections = [];
+
+    double total = 0;                  onPressed: () {
+
+    
+
+    for (var movementType in movementTypes) {                    dashboardProvider.loadDashboardData();                const SizedBox(height: 8),                ),
+
+      double value = 0.0;
+
+                        },
+
+      switch (movementType.key) {
+
+        case 'income':                  icon: const Icon(Icons.refresh, color: Colors.black54),                Text(                const SizedBox(height: 8),
+
+          value = provider.totalIncome;
+
+          break;                ),
+
+        case 'expense':
+
+          value = provider.totalExpense;                IconButton(                  dashboardProvider.error!,                Text(
+
+          break;
+
+        case 'investment':                  onPressed: () {
+
+          value = provider.totalInvestments;
+
+          break;                    _showMonthPicker(context, dashboardProvider);                  textAlign: TextAlign.center,                  provider.error!,
+
+      }
+
+                        },
+
+      if (value > 0) {
+
+        total += value;                  icon: const Icon(Icons.calendar_month, color: Colors.black54),                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(                  textAlign: TextAlign.center,
+
+      }
+
+    }                ),
+
+
+
+    if (total > 0) {              ],                    color: Colors.grey[600],                  style: Theme.of(context).textTheme.bodyMedium,
+
+      for (var movementType in movementTypes) {
+
+        double value = 0.0;            ),
+
+        
+
+        switch (movementType.key) {            body: SingleChildScrollView(                  ),                ),
+
+          case 'income':
+
+            value = provider.totalIncome;              padding: const EdgeInsets.all(16),
+
+            break;
+
+          case 'expense':              child: Column(                ),                const SizedBox(height: 16),
+
+            value = provider.totalExpense;
+
+            break;                children: [
+
+          case 'investment':
+
+            value = provider.totalInvestments;                  _buildSummaryCards(dashboardProvider, financeProvider),                const SizedBox(height: 16),                ElevatedButton(
+
+            break;
+
+        }                  const SizedBox(height: 24),
+
+        
+
+        if (value > 0) {                  _buildChart(dashboardProvider, financeProvider),                ElevatedButton(                  onPressed: () {
+
+          sections.add(
+
+            PieChartSectionData(                  const SizedBox(height: 24),
+
+              color: Color(movementType.colorCode),
+
+              value: value,                  _buildRecentTransactions(dashboardProvider),                  onPressed: () {                    final financeProvider = context.read<FinanceProvider>();
+
+              title: '${((value / total) * 100).toStringAsFixed(1)}%',
+
+              radius: 60,                ],
+
+              titleStyle: const TextStyle(
+
+                fontSize: 12,              ),                    dashboardProvider.loadDashboardData();                    provider.loadDashboardData(financeProvider.movementTypes);
+
+                fontWeight: FontWeight.bold,
+
+                color: Colors.white,            ),
+
+              ),
+
+            ),            floatingActionButton: Container(                  },                  },
+
+          );
+
+        }              margin: const EdgeInsets.only(bottom: 80),
+
+      }
+
+    }              child: FloatingActionButton(                  child: const Text('Tentar novamente'),                  child: const Text('Tentar Novamente'),
+
+
+
+    return Card(                onPressed: () async {
+
+      elevation: 3,
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),                  final result = await Navigator.push(                ),                ),
+
+      child: Padding(
+
+        padding: const EdgeInsets.all(16),                    context,
+
+        child: Column(
+
+          crossAxisAlignment: CrossAxisAlignment.start,                    MaterialPageRoute(              ],              ],
+
+          children: [
+
+            Text(                      builder: (context) => const AddTransactionScreen(),
+
+              'Distribuição por Categoria',
+
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(                    ),            ),            ),
+
+                fontWeight: FontWeight.bold,
+
+              ),                  );
+
+            ),
+
+            const SizedBox(height: 16),                  if (result == true) {          );          );
+
+            if (sections.isEmpty)
+
+              Container(                    dashboardProvider.loadDashboardData();
+
+                height: 200,
+
+                alignment: Alignment.center,                  }        }        }
+
+                child: Column(
+
+                  mainAxisAlignment: MainAxisAlignment.center,                },
+
+                  children: [
+
+                    Icon(                backgroundColor: Colors.orange,
+
+                      Icons.pie_chart_outline,
+
+                      size: 48,                child: const Icon(Icons.add, color: Colors.white),
+
+                      color: Colors.grey[400],
+
+                    ),              ),        return RefreshIndicator(        return Scaffold(
+
+                    const SizedBox(height: 8),
+
+                    Text(            ),
+
+                      'Nenhum dado disponível',
+
+                      style: TextStyle(          ),          onRefresh: () => dashboardProvider.loadDashboardData(),          appBar: AppBar(
+
+                        color: Colors.grey[600],
+
+                        fontSize: 16,        );
+
+                      ),
+
+                    ),      },          child: Scaffold(            title: const Text('EvoFinance'),
+
+                  ],
+
+                ),    );
+
+              )
+
+            else  }            backgroundColor: Colors.grey[50],            elevation: 0,
+
+              SizedBox(
+
+                height: 200,
+
+                child: PieChart(
+
+                  PieChartData(  Widget _buildSummaryCards(DashboardProvider provider, FinanceProvider financeProvider) {            appBar: AppBar(          ),
+
+                    sections: sections,
+
+                    borderData: FlBorderData(show: false),    // Get movement types to build dynamic cards
+
+                    sectionsSpace: 2,
+
+                    centerSpaceRadius: 40,    final movementTypes = financeProvider.movementTypes;              backgroundColor: Colors.transparent,          body: RefreshIndicator(
+
+                  ),
+
+                ),    
+
+              ),
+
+          ],    return Column(              elevation: 0,            onRefresh: () {
+
+        ),
+
+      ),      children: [
+
+    );
+
+  }        // Build cards dynamically based on movement types              automaticallyImplyLeading: false,              final financeProvider = context.read<FinanceProvider>();
+
+
+
+  Widget _buildRecentTransactions(DashboardProvider provider) {        ...movementTypes.map((movementType) {
+
+    return Card(
+
+      elevation: 3,          double value = 0.0;              title: Column(              return provider.loadDashboardData(financeProvider.movementTypes);
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+
+      child: Padding(          
+
+        padding: const EdgeInsets.all(16),
+
+        child: Column(          // Get the value from dashboard data based on movement type                crossAxisAlignment: CrossAxisAlignment.start,            },
+
+          crossAxisAlignment: CrossAxisAlignment.start,
+
+          children: [          switch (movementType.key) {
+
+            Row(
+
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,            case 'income':                children: [            child: SingleChildScrollView(
+
+              children: [
+
+                Text(              value = provider.totalIncome;
+
+                  'Transações Recentes',
+
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(              break;                  Text(              physics: const AlwaysScrollableScrollPhysics(),
+
+                    fontWeight: FontWeight.bold,
+
+                  ),            case 'expense':
+
+                ),
+
+                TextButton(              value = provider.totalExpense;                    'Dashboard',              padding: const EdgeInsets.all(16),
+
+                  onPressed: () {
+
+                    // TODO: Navigate to all transactions              break;
+
+                  },
+
+                  child: const Text('Ver todas'),            case 'investment':                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(              child: Column(
+
+                ),
+
+              ],              value = provider.totalInvestments;
+
+            ),
+
+            const SizedBox(height: 12),              break;                      fontWeight: FontWeight.bold,                crossAxisAlignment: CrossAxisAlignment.start,
+
+            if (provider.recentTransactions.isEmpty)
+
+              Container(          }
+
+                padding: const EdgeInsets.all(32),
+
+                alignment: Alignment.center,                                color: Colors.black87,                children: [
+
+                child: Column(
+
+                  children: [          return Padding(
+
+                    Icon(
+
+                      Icons.receipt_long,            padding: const EdgeInsets.only(bottom: 12),                    ),                  // Period selector
+
+                      size: 48,
+
+                      color: Colors.grey[400],            child: DashboardCard(
+
+                    ),
+
+                    const SizedBox(height: 8),              title: movementType.name,                  ),                  _buildPeriodSelector(provider),
+
+                    Text(
+
+                      'Nenhuma transação encontrada',              value: value,
+
+                      style: TextStyle(
+
+                        color: Colors.grey[600],              icon: IconData(                  Text(                  const SizedBox(height: 16),
+
+                        fontSize: 16,
+
+                      ),                movementType.iconCode,
+
+                    ),
+
+                  ],                fontFamily: 'MaterialIcons',                    dashboardProvider.monthLabel,                  
+
+                ),
+
+              )              ),
+
+            else
+
+              ListView.separated(              color: Color(movementType.colorCode),                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(                  // Dashboard cards
+
+                shrinkWrap: true,
+
+                physics: const NeverScrollableScrollPhysics(),            ),
+
+                itemCount: provider.recentTransactions.take(5).length,
+
+                separatorBuilder: (context, index) => const Divider(),          );                      color: Colors.grey[600],                  _buildDashboardCards(provider),
+
+                itemBuilder: (context, index) {
+
+                  final transaction = provider.recentTransactions[index];        }).toList(),
+
+                  return TransactionListItem(transaction: transaction);
+
+                },                            ),                  const SizedBox(height: 24),
+
+              ),
+
+          ],        // Balance card (always at the end)
+
+        ),
+
+      ),        const SizedBox(height: 8),                  ),                  
+
+    );
+
+  }        DashboardCard(
+
+
+
+  void _showMonthPicker(BuildContext context, DashboardProvider provider) {          title: 'Saldo',                ],                  // Chart
+
+    showDialog(
+
+      context: context,          value: provider.balance,
+
+      builder: (context) => AlertDialog(
+
+        title: const Text('Selecionar mês'),          icon: Icons.account_balance_wallet,              ),                  _buildChart(provider),
+
+        content: SizedBox(
+
+          width: 300,          color: provider.balance >= 0 ? Colors.green : Colors.red,
+
+          height: 300,
+
+          child: GridView.builder(        ),              actions: [                  const SizedBox(height: 24),
+
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+
+              crossAxisCount: 3,      ],
+
+              childAspectRatio: 2,
+
+            ),    );                IconButton(                  
+
+            itemCount: 12,
+
+            itemBuilder: (context, index) {  }
+
+              final month = index + 1;
+
+              final year = provider.selectedMonth.year;                  onPressed: () {                  // Recent transactions
+
+              final isSelected = month == provider.selectedMonth.month;
+
+                Widget _buildChart(DashboardProvider provider, FinanceProvider financeProvider) {
+
+              return GestureDetector(
+
+                onTap: () {    final movementTypes = financeProvider.movementTypes;                    dashboardProvider.loadDashboardData();                  _buildRecentTransactions(provider),
+
+                  Navigator.pop(context);
+
+                  provider.changeMonth(DateTime(year, month));    
+
+                },
+
+                child: Container(    // Calculate chart data                  },                ],
+
+                  margin: const EdgeInsets.all(4),
+
+                  decoration: BoxDecoration(    List<PieChartSectionData> sections = [];
+
+                    color: isSelected ? Colors.orange : Colors.grey[200],
+
+                    borderRadius: BorderRadius.circular(8),    double total = 0;                  icon: const Icon(Icons.refresh, color: Colors.black54),              ),
+
+                  ),
+
+                  alignment: Alignment.center,    
+
+                  child: Text(
+
+                    DateFormat('MMM', 'pt').format(DateTime(year, month)),    for (var movementType in movementTypes) {                ),            ),
+
+                    style: TextStyle(
+
+                      color: isSelected ? Colors.white : Colors.black87,      double value = 0.0;
+
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+
+                    ),                      IconButton(          ),
+
+                  ),
+
+                ),      switch (movementType.key) {
+
+              );
+
+            },        case 'income':                  onPressed: () {          floatingActionButton: Padding(
+
+          ),
+
+        ),          value = provider.totalIncome;
+
+        actions: [
+
+          TextButton(          break;                    _showMonthPicker(context, dashboardProvider);            padding: const EdgeInsets.only(bottom: 20.0), // Eleva o botão 20px
+
+            onPressed: () => Navigator.pop(context),
+
+            child: const Text('Cancelar'),        case 'expense':
+
+          ),
+
+        ],          value = provider.totalExpense;                  },            child: FloatingActionButton(
+
+      ),
+
+    );          break;
+
+  }
+
+}        case 'investment':                  icon: const Icon(Icons.calendar_month, color: Colors.black54),              onPressed: () {
+
+          value = provider.totalInvestments;
+
+          break;                ),                Navigator.of(context).push(
+
+      }
+
+                    ],                  MaterialPageRoute(
+
+      if (value > 0) {
+
+        total += value;            ),                    builder: (context) => const AddTransactionScreen(),
+
+      }
+
+    }            body: SingleChildScrollView(                  ),
+
+
+
+    if (total > 0) {              padding: const EdgeInsets.all(16),                ).then((_) {
+
+      for (var movementType in movementTypes) {
+
+        double value = 0.0;              child: Column(                  // Refresh dashboard when returning from add transaction screen
+
+        
+
+        switch (movementType.key) {                children: [                  final financeProvider = context.read<FinanceProvider>();
+
+          case 'income':
+
+            value = provider.totalIncome;                  _buildSummaryCards(dashboardProvider, financeProvider),                  context.read<DashboardProvider>().loadDashboardData(financeProvider.movementTypes);
+
+            break;
+
+          case 'expense':                  const SizedBox(height: 24),                });
+
+            value = provider.totalExpense;
+
+            break;                  _buildChart(dashboardProvider, financeProvider),              },
+
+          case 'investment':
+
+            value = provider.totalInvestments;                  const SizedBox(height: 24),              backgroundColor: Colors.orange,
+
+            break;
+
+        }                  _buildRecentTransactions(dashboardProvider),              foregroundColor: Colors.black,
+
+        
+
+        if (value > 0) {                ],              child: const Icon(Icons.add),
+
+          sections.add(
+
+            PieChartSectionData(              ),            ),
+
+              color: Color(movementType.colorCode),
+
+              value: value,            ),          ),
+
+              title: '${((value / total) * 100).toStringAsFixed(1)}%',
+
+              radius: 60,            floatingActionButton: Container(        );
+
+              titleStyle: const TextStyle(
+
+                fontSize: 12,              margin: const EdgeInsets.only(bottom: 80),      },
+
+                fontWeight: FontWeight.bold,
+
+                color: Colors.white,              child: FloatingActionButton(    );
+
+              ),
+
+            ),                onPressed: () async {  }
+
+          );
+
+        }                  final result = await Navigator.push(
+
+      }
+
+    }                    context,  Widget _buildPeriodSelector(DashboardProvider provider) {
+
+
+
+    return Card(                    MaterialPageRoute(    return Card(
+
+      elevation: 3,
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),                      builder: (context) => const AddTransactionScreen(),      child: Padding(
+
+      child: Padding(
+
+        padding: const EdgeInsets.all(16),                    ),        padding: const EdgeInsets.all(16),
+
+        child: Column(
+
+          crossAxisAlignment: CrossAxisAlignment.start,                  );        child: Column(
+
+          children: [
+
+            Text(                  if (result == true) {          crossAxisAlignment: CrossAxisAlignment.start,
+
+              'Distribuição por Categoria',
+
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(                    dashboardProvider.loadDashboardData();          children: [
+
+                fontWeight: FontWeight.bold,
+
+              ),                  }            Row(
+
+            ),
+
+            const SizedBox(height: 16),                },              children: [
+
+            if (sections.isEmpty)
+
+              Container(                backgroundColor: Colors.orange,                Text(
+
+                height: 200,
+
+                alignment: Alignment.center,                child: const Icon(Icons.add, color: Colors.white),                  'Mês/Ano: ',
+
+                child: Column(
+
+                  mainAxisAlignment: MainAxisAlignment.center,              ),                  style: Theme.of(context).textTheme.titleMedium,
+
+                  children: [
+
+                    Icon(            ),                ),
+
+                      Icons.pie_chart_outline,
+
+                      size: 48,          ),                const SizedBox(width: 12),
+
+                      color: Colors.grey[400],
+
+                    ),        );                Expanded(
+
+                    const SizedBox(height: 8),
+
+                    Text(      },                  child: InkWell(
+
+                      'Nenhum dado disponível',
+
+                      style: TextStyle(    );                    onTap: () => _showMonthYearPicker(context, provider),
+
+                        color: Colors.grey[600],
+
+                        fontSize: 16,  }                    child: Container(
+
+                      ),
+
+                    ),                      padding: const EdgeInsets.all(12),
+
+                  ],
+
+                ),  Widget _buildSummaryCards(DashboardProvider provider, FinanceProvider financeProvider) {                      decoration: BoxDecoration(
+
+              )
+
+            else    // Get movement types to build dynamic cards                        border: Border.all(color: Colors.grey),
+
+              SizedBox(
+
+                height: 200,    final movementTypes = financeProvider.movementTypes;                        borderRadius: BorderRadius.circular(4),
+
+                child: PieChart(
+
+                  PieChartData(                          ),
+
+                    sections: sections,
+
+                    borderData: FlBorderData(show: false),    return Column(                      child: Row(
+
+                    sectionsSpace: 2,
+
+                    centerSpaceRadius: 40,      children: [                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                  ),
+
+                ),        // Build cards dynamically based on movement types                        children: [
+
+              ),
+
+          ],        ...movementTypes.map((movementType) {                          Text(
+
+        ),
+
+      ),          double value = 0.0;                            DateFormat('MMMM yyyy', 'pt').format(provider.selectedMonth),
+
+    );
+
+  }                                      style: Theme.of(context).textTheme.bodyLarge,
+
+
+
+  Widget _buildRecentTransactions(DashboardProvider provider) {          // Get the value from dashboard data based on movement type                          ),
+
+    return Card(
+
+      elevation: 3,          switch (movementType.key) {                          const Icon(Icons.calendar_month),
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+
+      child: Padding(            case 'income':                        ],
+
+        padding: const EdgeInsets.all(16),
+
+        child: Column(              value = provider.totalIncome;                      ),
+
+          crossAxisAlignment: CrossAxisAlignment.start,
+
+          children: [              break;                    ),
+
+            Row(
+
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,            case 'expense':                  ),
+
+              children: [
+
+                Text(              value = provider.totalExpense;                ),
+
+                  'Transações Recentes',
+
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(              break;              ],
+
+                    fontWeight: FontWeight.bold,
+
+                  ),            case 'investment':            ),
+
+                ),
+
+                TextButton(              value = provider.totalInvestments;          ],
+
+                  onPressed: () {
+
+                    // TODO: Navigate to all transactions              break;        ),
+
+                  },
+
+                  child: const Text('Ver todas'),          }      ),
+
+                ),
+
+              ],              );
+
+            ),
+
+            const SizedBox(height: 12),          return Padding(  }
+
+            if (provider.recentTransactions.isEmpty)
+
+              Container(            padding: const EdgeInsets.only(bottom: 12),
+
+                padding: const EdgeInsets.all(32),
+
+                alignment: Alignment.center,            child: DashboardCard(  Widget _buildDashboardCards(DashboardProvider provider) {
+
+                child: Column(
+
+                  children: [              title: movementType.name,    List<Widget> cards = [];
+
+                    Icon(
+
+                      Icons.receipt_long,              value: value,    
+
+                      size: 48,
+
+                      color: Colors.grey[400],              icon: IconData(    // Add cards for each movement type
+
+                    ),
+
+                    const SizedBox(height: 8),                movementType.iconCode,    for (var movementType in provider.movementTypes) {
+
+                    Text(
+
+                      'Nenhuma transação encontrada',                fontFamily: 'MaterialIcons',      Color cardColor;
+
+                      style: TextStyle(
+
+                        color: Colors.grey[600],              ),      IconData cardIcon;
+
+                        fontSize: 16,
+
+                      ),              color: Color(movementType.colorCode),      
+
+                    ),
+
+                  ],            ),      // Set colors and icons based on movement type
+
+                ),
+
+              )          );      switch (movementType.key) {
+
+            else
+
+              ListView.separated(        }).toList(),        case '4': // Receitas
+
+                shrinkWrap: true,
+
+                physics: const NeverScrollableScrollPhysics(),                  cardColor = Colors.green;
+
+                itemCount: provider.recentTransactions.take(5).length,
+
+                separatorBuilder: (context, index) => const Divider(),        // Balance card (always at the end)          cardIcon = Icons.trending_up;
+
+                itemBuilder: (context, index) {
+
+                  final transaction = provider.recentTransactions[index];        const SizedBox(height: 8),          break;
+
+                  return TransactionListItem(transaction: transaction);
+
+                },        DashboardCard(        case '5': // Despesas
+
+              ),
+
+          ],          title: 'Saldo',          cardColor = Colors.red;
+
+        ),
+
+      ),          value: provider.balance,          cardIcon = Icons.trending_down;
+
+    );
+
+  }          icon: Icons.account_balance_wallet,          break;
+
+
+
+  void _showMonthPicker(BuildContext context, DashboardProvider provider) {          color: provider.balance >= 0 ? Colors.green : Colors.red,        case '1': // Investimentos
+
+    showDialog(
+
+      context: context,        ),          cardColor = Colors.purple;
+
+      builder: (context) => AlertDialog(
+
+        title: const Text('Selecionar mês'),      ],          cardIcon = Icons.savings;
+
+        content: SizedBox(
+
+          width: 300,    );          break;
+
+          height: 300,
+
+          child: GridView.builder(  }        default:
+
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+
+              crossAxisCount: 3,          cardColor = Colors.blue;
+
+              childAspectRatio: 2,
+
+            ),  Widget _buildChart(DashboardProvider provider, FinanceProvider financeProvider) {          cardIcon = Icons.account_balance_wallet;
+
+            itemCount: 12,
+
+            itemBuilder: (context, index) {    final movementTypes = financeProvider.movementTypes;      }
+
+              final month = index + 1;
+
+              final year = provider.selectedMonth.year;          
+
+              final isSelected = month == provider.selectedMonth.month;
+
+                  // Calculate chart data      cards.add(
+
+              return GestureDetector(
+
+                onTap: () {    List<PieChartSectionData> sections = [];        DashboardCard(
+
+                  Navigator.pop(context);
+
+                  provider.changeMonth(DateTime(year, month));    double total = 0;          title: movementType.name,
+
+                },
+
+                child: Container(              value: provider.dataByMovementType[movementType.key] ?? 0.0,
+
+                  margin: const EdgeInsets.all(4),
+
+                  decoration: BoxDecoration(    for (var movementType in movementTypes) {          color: cardColor,
+
+                    color: isSelected ? Colors.orange : Colors.grey[200],
+
+                    borderRadius: BorderRadius.circular(8),      double value = 0.0;          icon: cardIcon,
+
+                  ),
+
+                  alignment: Alignment.center,                isFullWidth: true,
+
+                  child: Text(
+
+                    DateFormat('MMM', 'pt').format(DateTime(year, month)),      switch (movementType.key) {        ),
+
+                    style: TextStyle(
+
+                      color: isSelected ? Colors.white : Colors.black87,        case 'income':      );
+
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+
+                    ),          value = provider.totalIncome;      
+
+                  ),
+
+                ),          break;      if (movementType != provider.movementTypes.last) {
+
+              );
+
+            },        case 'expense':        cards.add(const SizedBox(height: 16));
+
+          ),
+
+        ),          value = provider.totalExpense;      }
+
+        actions: [
+
+          TextButton(          break;    }
+
+            onPressed: () => Navigator.pop(context),
+
+            child: const Text('Cancelar'),        case 'investment':    
+
+          ),
+
+        ],          value = provider.totalInvestments;    // Add balance card at the end
+
+      ),
+
+    );          break;    cards.add(const SizedBox(height: 16));
+
+  }
+
+}      }    cards.add(
+
+            DashboardCard(
+
+      if (value > 0) {        title: 'Saldo',
+
+        total += value;        value: provider.balance,
+
+      }        color: provider.balance >= 0 ? Colors.blue : Colors.orange,
+
+    }        icon: provider.balance >= 0 ? Icons.account_balance_wallet : Icons.warning,
+
+        isFullWidth: true,
+
+    if (total > 0) {      ),
+
+      for (var movementType in movementTypes) {    );
+
+        double value = 0.0;    
+
+            return Column(children: cards);
+
+        switch (movementType.key) {  }
+
+          case 'income':
+
+            value = provider.totalIncome;  Widget _buildChart(DashboardProvider provider) {
+
+            break;    // Create dynamic sections for pie chart
+
+          case 'expense':    List<PieChartSectionData> sections = [];
+
+            value = provider.totalExpense;    List<Color> colors = [Colors.green, Colors.red, Colors.purple, Colors.blue, Colors.orange, Colors.teal];
+
+            break;    int colorIndex = 0;
+
+          case 'investment':    
+
+            value = provider.totalInvestments;    for (var movementType in provider.movementTypes) {
+
+            break;      double value = provider.dataByMovementType[movementType.key] ?? 0.0;
+
+        }      if (value > 0) {
+
+                Color sectionColor;
+
+        if (value > 0) {        switch (movementType.key) {
+
+          sections.add(          case '4': // Receitas
+
+            PieChartSectionData(            sectionColor = Colors.green;
+
+              color: Color(movementType.colorCode),            break;
+
+              value: value,          case '5': // Despesas
+
+              title: '${((value / total) * 100).toStringAsFixed(1)}%',            sectionColor = Colors.red;
+
+              radius: 60,            break;
+
+              titleStyle: const TextStyle(          case '1': // Investimentos
+
+                fontSize: 12,            sectionColor = Colors.purple;
+
+                fontWeight: FontWeight.bold,            break;
+
+                color: Colors.white,          default:
+
+              ),            sectionColor = colors[colorIndex % colors.length];
+
+            ),            colorIndex++;
+
+          );        }
+
+        }        
+
+      }        sections.add(
+
+    }          PieChartSectionData(
+
+            value: value,
+
+    return Card(            title: movementType.name,
+
+      elevation: 3,            color: sectionColor,
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),            radius: 60,
+
+      child: Padding(          ),
+
+        padding: const EdgeInsets.all(16),        );
+
+        child: Column(      }
+
+          crossAxisAlignment: CrossAxisAlignment.start,    }
+
+          children: [    
+
+            Text(    return Card(
+
+              'Distribuição por Categoria',      child: Padding(
+
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(        padding: const EdgeInsets.all(16),
+
+                fontWeight: FontWeight.bold,        child: Column(
+
+              ),          crossAxisAlignment: CrossAxisAlignment.start,
+
+            ),          children: [
+
+            const SizedBox(height: 16),            Text(
+
+            if (sections.isEmpty)              'Visão Geral',
+
+              Container(              style: Theme.of(context).textTheme.titleMedium,
+
+                height: 200,            ),
+
+                alignment: Alignment.center,            const SizedBox(height: 16),
+
+                child: Column(            SizedBox(
+
+                  mainAxisAlignment: MainAxisAlignment.center,              height: 200,
+
+                  children: [              child: sections.isEmpty
+
+                    Icon(                ? const Center(
+
+                      Icons.pie_chart_outline,                    child: Text(
+
+                      size: 48,                      'Nenhuma transação no período',
+
+                      color: Colors.grey[400],                      style: TextStyle(color: Colors.grey),
+
+                    ),                    ),
+
+                    const SizedBox(height: 8),                  )
+
+                    Text(                : PieChart(
+
+                      'Nenhum dado disponível',                    PieChartData(
+
+                      style: TextStyle(                      sections: sections,
+
+                        color: Colors.grey[600],                      sectionsSpace: 2,
+
+                        fontSize: 16,                      centerSpaceRadius: 40,
+
+                      ),                    ),
+
+                    ),                  ),
+
+                  ],            ),
+
+                ),          ],
+
+              )        ),
+
+            else      ),
+
+              SizedBox(    );
+
+                height: 200,  }
+
+                child: PieChart(
+
+                  PieChartData(  Widget _buildRecentTransactions(DashboardProvider provider) {
+
+                    sections: sections,    return Card(
+
+                    borderData: FlBorderData(show: false),      child: Padding(
+
+                    sectionsSpace: 2,        padding: const EdgeInsets.all(16),
+
+                    centerSpaceRadius: 40,        child: Column(
+
+                  ),          crossAxisAlignment: CrossAxisAlignment.start,
+
+                ),          children: [
+
+              ),            Row(
+
+          ],              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+        ),              children: [
+
+      ),                Text(
+
+    );                  'Transações Recentes',
+
+  }                  style: Theme.of(context).textTheme.titleMedium,
+
+                ),
+
+  Widget _buildRecentTransactions(DashboardProvider provider) {                TextButton(
+
+    return Card(                  onPressed: () {
+
+      elevation: 3,                    // TODO: Navigate to all transactions screen
+
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),                  },
+
+      child: Padding(                  child: const Text('Ver Todas'),
+
+        padding: const EdgeInsets.all(16),                ),
+
+        child: Column(              ],
+
+          crossAxisAlignment: CrossAxisAlignment.start,            ),
+
+          children: [            const SizedBox(height: 8),
+
+            Row(            if (provider.recentTransactions.isEmpty)
+
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,              const Center(
+
+              children: [                child: Padding(
+
+                Text(                  padding: EdgeInsets.all(32),
+
+                  'Transações Recentes',                  child: Text('Nenhuma transação encontrada'),
+
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(                ),
+
+                    fontWeight: FontWeight.bold,              )
+
+                  ),            else
+
+                ),              ListView.separated(
+
+                TextButton(                shrinkWrap: true,
+
+                  onPressed: () {                physics: const NeverScrollableScrollPhysics(),
+
+                    // TODO: Navigate to all transactions                itemCount: provider.recentTransactions.length > 5 
+
+                  },                    ? 5 
+
+                  child: const Text('Ver todas'),                    : provider.recentTransactions.length,
+
+                ),                separatorBuilder: (context, index) => const Divider(),
+
+              ],                itemBuilder: (context, index) {
+
+            ),                  final transaction = provider.recentTransactions[index];
+
+            const SizedBox(height: 12),                  return TransactionListItem(transaction: transaction);
+
+            if (provider.recentTransactions.isEmpty)                },
+
+              Container(              ),
+
+                padding: const EdgeInsets.all(32),          ],
+
+                alignment: Alignment.center,        ),
+
+                child: Column(      ),
+
+                  children: [    );
+
+                    Icon(  }
+
+                      Icons.receipt_long,
+
+                      size: 48,  void _showMonthYearPicker(BuildContext context, DashboardProvider provider) {
+
+                      color: Colors.grey[400],    showDialog(
+
+                    ),      context: context,
+
+                    const SizedBox(height: 8),      builder: (BuildContext context) {
+
+                    Text(        return AlertDialog(
+
+                      'Nenhuma transação encontrada',          title: const Text('Selecionar Mês e Ano'),
+
+                      style: TextStyle(          content: SizedBox(
+
+                        color: Colors.grey[600],            height: 300,
+
+                        fontSize: 16,            width: 300,
+
+                      ),            child: YearPicker(
+
+                    ),              firstDate: DateTime(2020),
+
+                  ],              lastDate: DateTime.now().add(const Duration(days: 365)),
+
+                ),              selectedDate: provider.selectedMonth,
+
+              )              onChanged: (DateTime date) {
+
+            else                Navigator.of(context).pop();
+
+              ListView.separated(                _showMonthPicker(context, provider, date.year);
+
+                shrinkWrap: true,              },
+
+                physics: const NeverScrollableScrollPhysics(),            ),
+
+                itemCount: provider.recentTransactions.take(5).length,          ),
+
+                separatorBuilder: (context, index) => const Divider(),        );
+
+                itemBuilder: (context, index) {      },
+
+                  final transaction = provider.recentTransactions[index];    );
+
+                  return TransactionListItem(transaction: transaction);  }
+
+                },
+
+              ),  void _showMonthPicker(BuildContext context, DashboardProvider provider, int year) {
+
+          ],    showDialog(
+
+        ),      context: context,
+
+      ),      builder: (BuildContext context) {
+
+    );        return AlertDialog(
+
+  }          title: Text('Selecionar Mês de $year'),
+
+          content: SizedBox(
+
+  void _showMonthPicker(BuildContext context, DashboardProvider provider) {            height: 300,
+
+    showDialog(            width: 300,
+
+      context: context,            child: GridView.builder(
+
+      builder: (context) => AlertDialog(              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+
+        title: const Text('Selecionar mês'),                crossAxisCount: 3,
+
+        content: SizedBox(                childAspectRatio: 2,
+
+          width: 300,              ),
+
+          height: 300,              itemCount: 12,
+
+          child: GridView.builder(              itemBuilder: (context, index) {
+
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(                final month = index + 1;
+
+              crossAxisCount: 3,                final monthDate = DateTime(year, month);
+
+              childAspectRatio: 2,                final monthName = DateFormat('MMM', 'pt').format(monthDate);
+
+            ),                
+
+            itemCount: 12,                return InkWell(
+
+            itemBuilder: (context, index) {                  onTap: () {
+
+              final month = index + 1;                    final financeProvider = context.read<FinanceProvider>();
+
+              final year = provider.selectedMonth.year;                    provider.changeMonth(DateTime(year, month), financeProvider.movementTypes);
+
+              final isSelected = month == provider.selectedMonth.month;                    Navigator.of(context).pop();
+
+                                },
+
+              return GestureDetector(                  child: Container(
+
+                onTap: () {                    margin: const EdgeInsets.all(4),
+
+                  Navigator.pop(context);                    decoration: BoxDecoration(
+
+                  provider.changeMonth(DateTime(year, month));                      color: provider.selectedMonth.month == month && provider.selectedMonth.year == year
+
+                },                          ? Colors.orange
+
+                child: Container(                          : Colors.grey[200],
+
+                  margin: const EdgeInsets.all(4),                      borderRadius: BorderRadius.circular(8),
+
+                  decoration: BoxDecoration(                    ),
+
+                    color: isSelected ? Colors.orange : Colors.grey[200],                    child: Center(
+
+                    borderRadius: BorderRadius.circular(8),                      child: Text(
+
+                  ),                        monthName,
+
+                  alignment: Alignment.center,                        style: TextStyle(
+
+                  child: Text(                          color: provider.selectedMonth.month == month && provider.selectedMonth.year == year
+
+                    DateFormat('MMM', 'pt').format(DateTime(year, month)),                              ? Colors.black
+
+                    style: TextStyle(                              : Colors.black87,
+
+                      color: isSelected ? Colors.white : Colors.black87,                          fontWeight: FontWeight.bold,
+
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,                        ),
+
+                    ),                      ),
+
+                  ),                    ),
+
+                ),                  ),
+
+              );                );
+
+            },              },
+
+          ),            ),
+
+        ),          ),
+
+        actions: [        );
+
+          TextButton(      },
+
+            onPressed: () => Navigator.pop(context),    );
+
+            child: const Text('Cancelar'),  }
+
+          ),}
+
+        ],
+      ),
+    );
+  }
+}
